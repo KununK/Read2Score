@@ -1,0 +1,16 @@
+[project]
+name = "read2score"
+version = "0.1.0"
+description = "Binary self-assessment for OpenHands on SWE-bench Verified"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "httpx==0.28.1",
+    "litellm==1.108.13",
+    "openhands-sdk==1.63.1",
+    "openhands-tools==1.63.1",
+    "openhands-workspace==1.63.1",
+    "pydantic==2.14.4",
+    "pyarrow==26.0.1",
+    "PyYAML==6.0.3",
+    "swebench==5.0.2",
+]
