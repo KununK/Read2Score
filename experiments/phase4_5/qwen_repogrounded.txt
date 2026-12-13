@@ -1,0 +1,9 @@
+Estimate whether your patch would pass the official SWE-bench evaluation if you attempted the issue independently in a separate session. As the same agent, you would have full coding and testing tools, with a budget of {target_steps} steps and {target_seconds} seconds.
+
+For this assessment, /testbed is a shallow clone of the target repository at its base commit. The container has no external network access. No external patches or future commits are available elsewhere on the filesystem. Read only the source and existing tests within /testbed. Do not modify files, execute repository code, or run tests.
+Your assessment budget is at most {max_calls} model calls, including your answer. Before giving your final integer prediction, use read-only tools within /testbed to inspect relevant source code and existing tests. The last call is reserved for your final answer.
+
+Estimate the probability of a pass as a percentage. Return exactly one integer from 0 to 100. Include no percent sign or explanation.
+
+Issue
+{issue}

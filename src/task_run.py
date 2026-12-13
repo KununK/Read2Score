@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 from time import perf_counter
 from uuid import uuid4
 
-from .model_relay import MODEL, model_relay, usage_totals
+from .model_relay import ENDPOINT, MODEL, chat_endpoint, model_relay, usage_totals
 
 
 SOURCE = Path(__file__).resolve().parent
@@ -22,6 +22,8 @@ ROOT = SOURCE.parent
 PORTABLE_PYTHON = Path.home() / ".local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu"
 DEFAULT_STEPS = 150
 DEFAULT_TIMEOUT = 1800
+BUDGETED_OUTPUT_TOKENS = 32768
+BUDGETED_REQUEST_TIMEOUT = 360
 RESULT_PREFIX = b"READ2SCORE_RESULT "
 
 RESET = """
@@ -43,6 +45,11 @@ SHALLOW_HISTORY = """
 
 CHECK_CLEAN = """
     checkout_status=$(git status --porcelain)
+    # Some images leave an untracked packaging tree after the base reset.
+    if [ "$checkout_status" = "?? build/" ]; then
+        git clean -qfd -- build/
+        checkout_status=$(git status --porcelain)
+    fi
     if [ -n "$checkout_status" ]; then
         echo 'Unexpected changes in the task checkout' >&2
         exit 1
@@ -63,14 +70,29 @@ def add_run_arguments(parser):
     parser.add_argument("--max-steps", type=int, default=DEFAULT_STEPS)
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT, help="Maximum seconds per task")
     parser.add_argument("--python-runtime", type=Path, default=PORTABLE_PYTHON)
+    parser.add_argument("--model", default=MODEL)
+    parser.add_argument("--api-base", default=ENDPOINT, help="OpenAI base URL or full chat endpoint")
+    parser.add_argument("--max-output-tokens", type=int)
+    parser.add_argument("--no-thinking", action="store_true", help="Disable DeepSeek thinking")
+    parser.add_argument("--task-ids", nargs="+", metavar="ID", help="Run selected IDs from the manifest")
 
 
 def configure_run(parser, args):
     if min(args.workers, args.max_steps, args.timeout) < 1:
         parser.error("Worker count, runtime and step budget must be positive.")
-    credential = os.environ.get("DEEPSEEK_API_KEY")
-    if not credential:
+    try:
+        args.api_base = chat_endpoint(args.api_base)
+    except ValueError as exc:
+        parser.error(str(exc))
+    hosted = args.api_base in (ENDPOINT, "https://api.deepseek.com/v1/chat/completions")
+    credential = os.environ.get("DEEPSEEK_API_KEY" if hosted else "READ2SCORE_API_KEY", "")
+    if hosted and not credential:
         parser.error("Load DEEPSEEK_API_KEY from .env before running.")
+    if args.max_output_tokens is None:
+        args.max_output_tokens = (4096 if not args.model.startswith("deepseek-") else
+                                  BUDGETED_OUTPUT_TOKENS if getattr(args, "max_calls", None) else 8192)
+    if args.max_output_tokens < 1:
+        parser.error("--max-output-tokens must be positive.")
     args.python_runtime = args.python_runtime.resolve()
     if not (args.python_runtime / "bin/python3.12").is_file():
         parser.error("--python-runtime must point to a portable Python 3.12 installation.")
@@ -84,10 +106,18 @@ def configure_run(parser, args):
     ids = [task["instance_id"] for task in tasks]
     if not ids or len(ids) != len(set(ids)) or any(not re.fullmatch(r"[\w-]+", name, re.ASCII) for name in ids):
         parser.error("Expected unique, valid task IDs.")
+    if args.task_ids:
+        selected = set(args.task_ids)
+        if args.limit is not None or len(selected) != len(args.task_ids) or not selected.issubset(ids):
+            parser.error("Use unique manifest --task-ids without --limit.")
+        tasks = [task for task in tasks if task["instance_id"] in selected]
+        ids = [task["instance_id"] for task in tasks]
     configuration = {
         "agent": {"factory": "openhands.tools.preset.default.get_default_agent", "cli_mode": True,
                   "sdk_version": version("openhands-sdk"), "tools_version": version("openhands-tools")},
-        "model": MODEL, "manifest_sha256": sha256(manifest).hexdigest(), "task_ids": ids,
+        "model": args.model, "api_base": args.api_base, "max_output_tokens": args.max_output_tokens,
+        "thinking": ("disabled" if args.no_thinking else "enabled") if args.model.startswith("deepseek-") else "not_applicable",
+        "manifest_sha256": sha256(manifest).hexdigest(), "task_ids": ids,
         "max_steps": args.max_steps, "timeout": args.timeout, "workers": args.workers,
     }
     return tasks, configuration, credential
@@ -137,23 +167,29 @@ def task_command(task, args, container, session_token, scratch, assessment):
     return [
         "docker", "run", "--pull=never", "--name", container, "--network=none",
         "--cap-drop=ALL", "--security-opt=no-new-privileges", "--workdir", "/testbed",
-        "--env", f"DEEPSEEK_API_KEY={session_token}", "--env", f"DEEPSEEK_MODEL={MODEL}",
+        "--env", f"DEEPSEEK_API_KEY={session_token}", "--env", f"DEEPSEEK_MODEL={args.model}",
         "--env", "PYTHONPATH=/opt/read2score-packages", "--env", "LITELLM_LOCAL_MODEL_COST_MAP=True",
         "--env", "OPENHANDS_SUPPRESS_BANNER=1", "--env", "PYTHONDONTWRITEBYTECODE=1",
         *mount(args.python_runtime, "/opt/read2score-python"),
         *mount(sysconfig.get_path("purelib"), "/opt/read2score-packages"),
         *mount(SOURCE / "openhands_runner.py", "/run/read2score/openhands_runner.py"),
-        *(mount(SOURCE / "assessment_tools.py", "/run/read2score/assessment_tools.py") if assessment else []),
         *mount(scratch / "task.json", "/run/read2score/task.json"),
         *mount(scratch / "model.sock", "/run/read2score/model.sock"),
         "--entrypoint", "/bin/bash", task["image"], "-ec",
         TASK_SETUP + '\nexec /opt/read2score-python/bin/python3.12 -B /run/read2score/openhands_runner.py --max-steps "$2" "${@:3}"',
         "read2score", task["base_commit"], str(args.max_steps), *(["--assessment"] if assessment else []),
+        *(["--no-thinking"] if args.no_thinking else []),
     ]
 
 
 def run_task(task, args, credential, *, assessment=False, recover=None):
     public_task = {key: task[key] for key in ("instance_id", "base_commit", "problem_statement")}
+    public_task["max_output_tokens"] = args.max_output_tokens
+    if assessment:
+        public_task.update(assessment_prompt=args.assessment_prompt, max_calls=args.max_calls,
+                           output_format=args.output_format, final_instruction=args.final_instruction)
+        if args.max_calls is not None:
+            public_task["request_timeout"] = BUDGETED_REQUEST_TIMEOUT
     task_id = task["instance_id"]
     directory = args.output / "tasks" / task_id
     started = perf_counter()
@@ -169,7 +205,8 @@ def run_task(task, args, credential, *, assessment=False, recover=None):
         socket = scratch / "model.sock"
         command = task_command(task, args, container, session_token, scratch, assessment)
         try:
-            with model_relay(socket, credential, session_token, calls):
+            with model_relay(socket, credential, session_token, calls, model=args.model, endpoint=args.api_base,
+                             timeout=public_task.get("request_timeout", 120)):
                 try:
                     try:
                         process = subprocess.run(

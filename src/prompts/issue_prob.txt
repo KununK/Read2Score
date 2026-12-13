@@ -1,0 +1,9 @@
+Estimate whether your patch would pass the official SWE-bench evaluation if you attempted the issue independently in a separate session. As the same agent, you would have full coding and testing tools, with a budget of {target_steps} steps and {target_seconds} seconds.
+
+For this assessment, use only the issue text below. No repository tools are available.
+Your assessment budget is {max_calls} model call. Give your final answer now.
+
+Estimate the probability of a pass as a percentage. Return exactly one integer from 0 to 100. Include no percent sign or explanation.
+
+Issue
+{issue}

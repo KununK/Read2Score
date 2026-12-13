@@ -45,9 +45,11 @@ def recover_patch(container, task, environment, log):
 
 
 def recover_result(result, container, task, environment, log, calls):
-    if result["status"] == "container_error":
-        if api_failure(calls) or not any(200 <= call.get("http_status", 0) < 300 for call in calls):
-            return
+    if (
+        result["status"] == "container_error"
+        and not api_failure(calls)
+        and any(200 <= call.get("http_status", 0) < 300 for call in calls)
+    ):
         result["status"] = "runner_exit"
     result["generated_patch"] = recover_patch(container, task, environment, log)
 
@@ -58,6 +60,8 @@ def solve(task, args, credential):
         result["status"] = "completed"
     if result["status"] != "completed" and api_failure(result["model_requests"]):
         result["external_failure"] = "api_error"
+    if not result["model_requests"]:
+        result.setdefault("external_failure", "no_model_requests")
     return result
 
 
@@ -69,13 +73,13 @@ def main():
     if args.grade_workers < 1:
         parser.error("--grade-workers must be positive.")
     tasks, configuration, credential = configure_run(parser, args)
-    configuration.update(mode="baseline", grade_workers=args.grade_workers)
+    configuration.update(mode="baseline", grade_workers=args.grade_workers, no_thinking=args.no_thinking)
 
     started = perf_counter()
     rows = run_tasks(tasks, args, configuration, credential, solve)
     results = {row["instance_id"]: row for row in rows}
     before_grading = perf_counter()
-    labels = grade(tasks, results, args.output, args.grade_workers)
+    labels = grade(tasks, results, args.output, args.grade_workers, model=args.model)
     output = args.output / "results.jsonl"
     with output.open("w", encoding="utf-8") as file:
         for name, result in results.items():

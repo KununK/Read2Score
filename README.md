@@ -1,29 +1,57 @@
 # Read2Score
 
-路线一在 SWE-bench Verified 官方 test split 的前 100 题上逐题比较两次独立会话。同一个 OpenHands CLI 默认 Agent 使用 DeepSeek Flash。Baseline 真正做题，Assessment 在做题前读题，预测自己能否通过官方评分。
+Read2Score 研究能否先用模型只读题面和初始仓库，再用少量真实执行估计一个 Agent 的整卷通过率和排名。在 SWE-bench Verified 上，`baseline.py` 让 Agent 独立解题，把补丁送官方评分；`assessment.py` 在另一会话预测通过概率。官方测试补丁、Baseline 轨迹和标签只用于事后评分与配对。
 
-## 运行
+## 仓库结构
 
-在项目目录执行。需要现有的 `.venv`、`.env`、Docker、SWE-bench 任务镜像及可移植 Python 3.12。
+| 路径 | 用途 |
+| --- | --- |
+| `prepare_data.py`、`prepare_heldout.py` | 校验固定版本的官方 Parquet，准备前 100 题及独立题单 |
+| `baseline.py`、`assessment.py`、`src/` | Docker 任务、OpenHands 默认 CLI 工具、宿主机模型中继、提示词和官方评分 |
+| `run_budget.py`、`analyze_budget.py` | 阶段一的 1 / 5 / 10 次调用 × 二分类 / 概率六组对照，含随机实做和锚点校准基线 |
+| `experiments/phase2/`、`experiments/math500_control/` | 跨 Harness、跨模型的 SWE 实验与独立 MATH-500 静态对照 |
+| `experiments/phase3/` | Verified 500 题画像、公开与受控 Agent 矩阵、Read-MoE-CAT 和冷热启动基线 |
+| `experiments/phase4/`、`experiments/phase4_5/` | 双视图定型、开源阅卷人、BFCL / Terminal-Bench 接入，以及思考开关与环境可见性消融 |
+| `experiments/phase5/` | 多模型阅卷、截断补齐、全预算评测与费用审计 |
+| `experiments/phase5_1/` | OpenHands、Minimal-Bash、Tree-File-2Call 三种阅卷协议的配对比较和同框架偏置检验 |
+| `external/swebench-experiments/` | 官方榜单的固定提交号、Verified 目录索引及逐文件 SHA-256 下载清单 |
+
+本地题单和矩阵在 `data/`，每次运行的配置、逐题回执与汇总在 `outputs/`，历史报告在同级的 `../report/Read2Score/`。复现实验使用独立工作副本；部分阶段脚本有固定的报告与输出路径。
+
+## 从三题开始
+
+在仓库根目录运行。SWE 主运行器需要 Python 3.12、可用的 Docker、对应任务镜像和可挂入容器的独立 Python 3.12 运行时。`--python-runtime` 可指定该运行时目录。将官方 DeepSeek 凭据放在本地权限为 600 的 `.env` 中，变量名为 `DEEPSEEK_API_KEY`。
 
 ```bash
-.venv/bin/python -B prepare_data.py
+uv sync --frozen --python 3.12
 set -a
-source .env
+. ./.env
 set +a
-.venv/bin/python -u -B baseline.py --output outputs/baseline100
-.venv/bin/python -u -B assessment.py --limit 3 \
-  --baseline outputs/baseline100 --output outputs/assessment-first3
+.venv/bin/python -B prepare_data.py
+.venv/bin/python -B baseline.py --limit 3 --output outputs/repro-baseline3
+.venv/bin/python -B assessment.py --limit 3 --max-calls 5 --output-format prob \
+  --baseline outputs/repro-baseline3 --output outputs/repro-b2-3
 ```
 
-每次运行使用新输出目录。已有 `outputs/baseline100` 时可直接运行自评命令。运行全部 100 题时，去掉 `--limit 3` 并更换输出目录。已有官方 Parquet 可用 `prepare_data.py --source /path/to/test.parquet` 离线准备，脚本校验固定版本的 SHA-256。
+离线准备题单可用 `prepare_data.py --source /path/to/test.parquet`，脚本会校验 SHA-256。五次调用的 B2 协议预留最后一次作答；`--max-calls 1` 仅给题面。通过 `--output-format binary` 切换至二分类，通过 `--no-thinking` 关闭思考。查看 `run.json` 核对实际模型、预算与提示词，查看 `results.jsonl` 和 `summary.json` 核对覆盖率及配对误差。
 
-## 输入、预算与计分
+## 阶段复现入口
 
-- 两个会话各自在新的容器和 OpenHands 会话中开始，使用同一份 Issue、同一任务镜像、同一干净的 base commit。Assessment 的英文指令要求 Agent 判断自己独立做一次这道题能否通过。官方测试补丁、参考答案、Baseline 补丁、执行记录和标签不进入自评上下文。
-- Baseline 使用默认编辑器和终端，可修改文件、运行测试。Assessment 使用只读仓库工具，可列出 Git 跟踪路径、搜索文本、用 OpenHands 文件查看器读源码和测试、分页读取资源的原始字节。双方均可使用会话内任务清单。
-- 默认每题 150 个 OpenHands 步骤、1800 秒。两个入口用同一模型配置，单次生成上限为 8192 token。Assessment 的 `--max-steps` 和 `--timeout` 控制读题预算。做题与读题预算记录在运行配置中，两个模式的提示词均省略预算。双方都在原会话中处理单轮输出截断。被截断的正文或结束指令不能结束会话，普通工具调用由 OpenHands 校验。
-- Baseline 将可取得的补丁批量送官方评分。通过记 1，未通过及确认的空补丁记 0。外部故障保留原因。Assessment 要求最终答案严格为 0 或 1。格式无效、读题预算耗尽等 Agent 自身失败记兜底 0，照常与真实标签比较。外部故障留空并记录原因。
-- `results.jsonl` 每题记录输出、状态、模型调用数、token 和耗时。`tasks/` 保存逐题明细和日志，`evaluation/` 保存官方评分产物。配对后 `summary.json` 在双方均可计分的同一组题上报告逐题准确率、真实通过率、预测通过率与两者绝对误差。覆盖率的分母是本次计划题数。
+在新的实验工作副本中，以下两条命令依次生成前 100 题官方标签，运行阶段一四组冒烟及六组全量对照。阶段二的模型矩阵与数学环境见 [阶段二说明](experiments/phase2/README.md)，跨 Benchmark 数据装配见 [阶段四说明](experiments/phase4/README.md)。
 
-`baseline.py`、`assessment.py` 分别负责评分和配对。`src/task_run.py` 准备工作区并启动会话，`src/openhands_runner.py` 是两个模式共用的 OpenHands 运行器，`src/assessment_tools.py` 实现自评的只读权限。`src/model_relay.py` 记录 API 用量，`src/swebench_grade.py` 对接官方评分器。
+```bash
+.venv/bin/python -B baseline.py --output outputs/baseline100
+.venv/bin/python -B run_budget.py
+```
+
+阶段 5.1 复用阶段三至五冻结的题序、67 个公开提交的标签、封存的 Clean150 清单和历史 DS-ON 回执。先在独立工作副本中准备这些输入及对应历史报告表。统计解释器使用 `experiments/math500_control/requirements.txt` 中的科学计算依赖，并需要 PyArrow。以下命令先建保护清单，每个新 Harness 通过三题门槛后才启动正式读题。
+
+```bash
+.venv/bin/python -B experiments/phase5_1/integrity.py before
+for reader in minibash treefile2call; do
+  .venv/bin/python -B experiments/phase5_1/readers.py "$reader" smoke &&
+    .venv/bin/python -B experiments/phase5_1/readers.py "$reader" formal || break
+done
+```
+
+两组正式回执齐备后，用统计解释器依次运行 `experiments/phase5_1/analysis51.py` 与 `figures.py`，再用主解释器依次运行同目录的 `report51.py`、`integrity.py after` 和 `verify.py`。这些步骤生成同题同提交的统计表、PNG/PDF 主图、中文报告和历史文件校验结果。

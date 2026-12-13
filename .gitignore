@@ -1,7 +1,31 @@
 __pycache__/
+*.py[cod]
 .DS_Store
 .venv/
-data/
+.uv-cache/
+.cache/
 logs/
 outputs/
 .env
+.env.*
+/.pytest_cache/
+/data/
+
+# MATH-500 keeps its dataset and per-request receipts beside the runner.
+/experiments/math500_control/*
+!/experiments/math500_control/*.py
+!/experiments/math500_control/*.sh
+!/experiments/math500_control/*.md
+!/experiments/math500_control/requirements*.txt
+!/experiments/math500_control/*.toml
+!/experiments/math500_control/config.yaml
+!/experiments/math500_control/config.yml
+!/experiments/math500_control/config.json
+
+# Ship the pinned official leaderboard index and checksums.
+/external/*
+!/external/swebench-experiments/
+/external/swebench-experiments/*
+!/external/swebench-experiments/commit
+!/external/swebench-experiments/verified-index.json
+!/external/swebench-experiments/download.json
