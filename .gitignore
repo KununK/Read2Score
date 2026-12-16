@@ -8,8 +8,39 @@ logs/
 outputs/
 .env
 .env.*
-/.pytest_cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.reader.lock
+*.cache
+.tmp/
+*.tmp
+*.part
+*.log
+*.swp
+*~
 /data/
+
+# Local archives, decrypted payloads and request traces.
+*.zip
+*.tar
+*.tar.*
+*.tgz
+*.gz
+*.zst
+*.gpg
+*.encrypted
+*.decrypted*
+decrypted*
+*.plaintext*
+plaintext*
+*_UPLOAD*.json*
+*.jsonl
+*.npz
+*.parquet
+*.pem
+*.key
 
 # MATH-500 keeps its dataset and per-request receipts beside the runner.
 /experiments/math500_control/*
@@ -22,10 +53,5 @@ outputs/
 !/experiments/math500_control/config.yml
 !/experiments/math500_control/config.json
 
-# Ship the pinned official leaderboard index and checksums.
+# The three already tracked SWE index/checksum files stay in Git.
 /external/*
-!/external/swebench-experiments/
-/external/swebench-experiments/*
-!/external/swebench-experiments/commit
-!/external/swebench-experiments/verified-index.json
-!/external/swebench-experiments/download.json
