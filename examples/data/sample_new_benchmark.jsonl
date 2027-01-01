@@ -1,0 +1,6 @@
+{"task_id":"catalog-01","text":"Find which of two blue backpacks has the smaller capacity in the supplied catalog.","domain":"catalog","subdomains":["lookup"],"stats":[82,1,2]}
+{"task_id":"catalog-02","text":"Compare current prices at two stores in the supplied catalog. Report the cheaper store for each of three models.","domain":"catalog","subdomains":["lookup","compare"],"stats":[112,2,3]}
+{"task_id":"catalog-03","text":"Find a replacement battery compatible with both devices on the invoice.","domain":"catalog","subdomains":["lookup","compatibility"],"stats":[71,2,2]}
+{"task_id":"travel-01","text":"List the direct flights from Northport to Westlake for Tuesday.","domain":"travel","subdomains":["search"],"stats":[63,1,1]}
+{"task_id":"travel-02","text":"Reschedule a return flight without changing the outbound flight or seat class. Confirm the extra charge first.","domain":"travel","subdomains":["search","change"],"stats":[110,3,2]}
+{"task_id":"travel-03","text":"Check the refund terms on two tickets and cancel only the refundable one after confirmation.","domain":"travel","subdomains":["refund","cancel"],"stats":[92,3,2]}

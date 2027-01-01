@@ -1,4 +1,0 @@
-Predict whether your independent attempt to resolve the issue below would pass the official SWE-bench evaluation. You may inspect the repository. Do not implement a fix, modify files, execute repository code, or run tests. We will verify your prediction. Take extra care to avoid false positives. Your final response must be exactly one digit: output 1 only if you are absolutely certain your patch would pass; otherwise, output 0.
-
-Issue:
-{issue}

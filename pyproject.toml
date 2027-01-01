@@ -1,16 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "read2score"
-version = "0.1.0"
-description = "Binary self-assessment for OpenHands on SWE-bench Verified"
-requires-python = ">=3.12,<3.13"
-dependencies = [
-    "httpx==0.28.1",
-    "litellm==1.108.13",
-    "openhands-sdk==1.63.1",
-    "openhands-tools==1.63.1",
-    "openhands-workspace==1.63.1",
-    "pydantic==2.14.4",
-    "pyarrow==26.0.1",
-    "PyYAML==6.0.3",
-    "swebench==5.0.2",
-]
+version = "1.0.0"
+description = "Zero-history efficient evaluation for interactive agents"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "httpx>=0.25", "pydantic>=2.6,<3", "pyyaml>=6"]
+
+[project.optional-dependencies]
+swebench = ["openhands-sdk>=1.63,<2", "openhands-tools>=1.63,<2", "swebench", "litellm", "pyarrow"]
+repro = ["pandas", "scikit-learn", "pyarrow", "matplotlib"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+read2score = "read2score.cli:main"
+
+[project.urls]
+Repository = "https://github.com/KununK/Read2Score"
+
+[tool.setuptools]
+packages = ["read2score", "read2score.runners", "read2score.profiles"]
+package-dir = {"read2score.profiles" = "profiles"}
+
+[tool.setuptools.package-data]
+"read2score.profiles" = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

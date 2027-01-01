@@ -1,0 +1,241 @@
+cohort,k,selector,estimator,mae,tau
+swebench_verified,20,Read2Score-Static,Raw Mean,4.991044776119403,0.8601273874395967
+swebench_verified,20,Read2Score-Static,Full Rasch,4.327946322644775,0.8601273874395967
+swebench_verified,20,Read2Score-Adaptive,Raw Mean,7.913432835820895,0.8107004969279181
+swebench_verified,20,Read2Score-Adaptive,Full Rasch,7.419007977697015,0.8234033403846196
+swebench_verified,20,Uniform Random,Raw Mean,7.797734328358208,0.7822796494440711
+swebench_verified,20,Uniform Random,Full Rasch,6.9022876022577035,0.7822796494440711
+swebench_verified,20,Difficulty-Stratified Random,Raw Mean,7.330032835820895,0.7764962627870955
+swebench_verified,20,Difficulty-Stratified Random,Full Rasch,6.944530037555683,0.7764962627870955
+swebench_verified,40,Read2Score-Static,Raw Mean,5.668656716417911,0.862816290795496
+swebench_verified,40,Read2Score-Static,Full Rasch,4.274894630279104,0.862816290795496
+swebench_verified,40,Read2Score-Adaptive,Raw Mean,3.9477611940298507,0.8529124022073112
+swebench_verified,40,Read2Score-Adaptive,Full Rasch,3.6348672471656713,0.8602762147300301
+swebench_verified,40,Uniform Random,Raw Mean,5.507864179104478,0.8384784383959285
+swebench_verified,40,Uniform Random,Full Rasch,4.937860021532029,0.8384784383959285
+swebench_verified,40,Difficulty-Stratified Random,Raw Mean,5.130692537313433,0.8380903230754959
+swebench_verified,40,Difficulty-Stratified Random,Full Rasch,4.966472133949094,0.8380903230754959
+swebench_verified,60,Read2Score-Static,Raw Mean,4.111442786073135,0.8903406615782944
+swebench_verified,60,Read2Score-Static,Full Rasch,3.406395558588061,0.8903406615782944
+swebench_verified,60,Read2Score-Adaptive,Raw Mean,3.8567164179104463,0.8499859260521434
+swebench_verified,60,Read2Score-Adaptive,Full Rasch,3.3027378232343274,0.8641134464502155
+swebench_verified,60,Uniform Random,Raw Mean,4.345099502488205,0.8688605352981579
+swebench_verified,60,Uniform Random,Full Rasch,3.9559710533485704,0.8688605352981579
+swebench_verified,60,Difficulty-Stratified Random,Raw Mean,4.005186069652341,0.8672706657708275
+swebench_verified,60,Difficulty-Stratified Random,Full Rasch,3.9293729271405837,0.8672706657708275
+terminal_bench_2,4,Read2Score-Static,Raw Mean,15.839072127583872,0.5032658593976707
+terminal_bench_2,4,Read2Score-Static,Full Rasch,10.054094736562906,0.5032658593976707
+terminal_bench_2,4,Read2Score-Adaptive,Raw Mean,14.18539325842903,0.5610708615708192
+terminal_bench_2,4,Read2Score-Adaptive,Full Rasch,10.691678049335485,0.4986815949669473
+terminal_bench_2,4,Uniform Random,Raw Mean,17.75004530626934,0.5652126596441559
+terminal_bench_2,4,Uniform Random,Full Rasch,12.875376490530908,0.5652126596441559
+terminal_bench_2,4,Difficulty-Stratified Random,Raw Mean,16.462939470822487,0.5527483190540756
+terminal_bench_2,4,Difficulty-Stratified Random,Full Rasch,12.644872144889876,0.5643759811472597
+terminal_bench_2,9,Read2Score-Static,Raw Mean,10.97418549394032,0.7172726999758262
+terminal_bench_2,9,Read2Score-Static,Full Rasch,10.677723606845161,0.7172726999758262
+terminal_bench_2,9,Read2Score-Adaptive,Raw Mean,6.505980427691934,0.7597152023083408
+terminal_bench_2,9,Read2Score-Adaptive,Full Rasch,5.593875882377419,0.7616714371337049
+terminal_bench_2,9,Uniform Random,Raw Mean,11.231057951755883,0.6825977681530048
+terminal_bench_2,9,Uniform Random,Full Rasch,9.28600966006909,0.6825977681530048
+terminal_bench_2,9,Difficulty-Stratified Random,Raw Mean,11.316255889813217,0.6632599333087115
+terminal_bench_2,9,Difficulty-Stratified Random,Full Rasch,9.410005855180255,0.6697164684242218
+terminal_bench_2,13,Read2Score-Static,Raw Mean,6.657930688383871,0.7207794629856288
+terminal_bench_2,13,Read2Score-Static,Full Rasch,6.163686853324194,0.7207794629856288
+terminal_bench_2,13,Read2Score-Adaptive,Raw Mean,7.434410460851614,0.7338400785928535
+terminal_bench_2,13,Read2Score-Adaptive,Full Rasch,6.73523906786129,0.7308327830027105
+terminal_bench_2,13,Uniform Random,Raw Mean,8.87573674966007,0.7303970079821873
+terminal_bench_2,13,Uniform Random,Full Rasch,7.566746166301225,0.7303970079821873
+terminal_bench_2,13,Difficulty-Stratified Random,Raw Mean,8.904005074298253,0.702087903979196
+terminal_bench_2,13,Difficulty-Stratified Random,Full Rasch,8.063685642235882,0.7217271144860067
+terminal_bench_2,18,Read2Score-Static,Raw Mean,5.899883210508065,0.7686691089424942
+terminal_bench_2,18,Read2Score-Static,Full Rasch,5.20334515598226,0.7686691089424942
+terminal_bench_2,18,Read2Score-Adaptive,Raw Mean,7.607426201119353,0.7845327030844638
+terminal_bench_2,18,Read2Score-Adaptive,Full Rasch,6.3345919408709666,0.7671324010504842
+terminal_bench_2,18,Uniform Random,Raw Mean,7.357036567190194,0.7708821338611019
+terminal_bench_2,18,Uniform Random,Full Rasch,6.472060881683418,0.7708821338611019
+terminal_bench_2,18,Difficulty-Stratified Random,Raw Mean,7.197891748216164,0.7464014197909976
+terminal_bench_2,18,Difficulty-Stratified Random,Full Rasch,6.702040884227329,0.7671265650911305
+bfcl_v4,10,Read2Score-Static,Raw Mean,8.230504587155963,0.7414036808836926
+bfcl_v4,10,Read2Score-Static,Full Rasch,8.874556713231195,0.7414036808836926
+bfcl_v4,10,Read2Score-Adaptive,Raw Mean,6.636467889908257,0.7801646499908965
+bfcl_v4,10,Read2Score-Adaptive,Full Rasch,6.377037065909173,0.7855905005285934
+bfcl_v4,10,Uniform Random,Raw Mean,8.594908256880732,0.760513981316527
+bfcl_v4,10,Uniform Random,Full Rasch,8.815019163013476,0.760513981316527
+bfcl_v4,10,Difficulty-Stratified Random,Raw Mean,8.293692660550459,0.7625344606716853
+bfcl_v4,10,Difficulty-Stratified Random,Full Rasch,8.587338214897995,0.7625344606716853
+bfcl_v4,20,Read2Score-Static,Raw Mean,5.381880733944954,0.8073235915992977
+bfcl_v4,20,Read2Score-Static,Full Rasch,5.795049808751375,0.8073235915992977
+bfcl_v4,20,Read2Score-Adaptive,Raw Mean,5.900229357798166,0.798433808879122
+bfcl_v4,20,Read2Score-Adaptive,Full Rasch,5.189165460715596,0.780414210957573
+bfcl_v4,20,Uniform Random,Raw Mean,5.959951834862385,0.8258377523402294
+bfcl_v4,20,Uniform Random,Full Rasch,6.187571943688416,0.8258377523402294
+bfcl_v4,20,Difficulty-Stratified Random,Raw Mean,5.86097247706422,0.8257008941429561
+bfcl_v4,20,Difficulty-Stratified Random,Full Rasch,6.066456989197304,0.8257008941429561
+bfcl_v4,40,Read2Score-Static,Raw Mean,4.469036697247705,0.8623758424026979
+bfcl_v4,40,Read2Score-Static,Full Rasch,3.9162366444,0.8623758424026979
+bfcl_v4,40,Read2Score-Adaptive,Raw Mean,3.813073394495413,0.8619940967861851
+bfcl_v4,40,Read2Score-Adaptive,Full Rasch,4.205122434366974,0.857821102850463
+bfcl_v4,40,Uniform Random,Raw Mean,4.175318807339449,0.8743452845904555
+bfcl_v4,40,Uniform Random,Full Rasch,4.276271207580691,0.8743452845904555
+bfcl_v4,40,Difficulty-Stratified Random,Raw Mean,4.087332568807339,0.8747520720454139
+bfcl_v4,40,Difficulty-Stratified Random,Full Rasch,4.22949546596833,0.8747520720454139
+bfcl_v4,80,Read2Score-Static,Raw Mean,2.604357798165138,0.9171977441347267
+bfcl_v4,80,Read2Score-Static,Full Rasch,2.5960917852642202,0.9171977441347267
+bfcl_v4,80,Read2Score-Adaptive,Raw Mean,2.7350917431192663,0.8998869084305178
+bfcl_v4,80,Read2Score-Adaptive,Full Rasch,3.2994660327568806,0.8980868646373805
+bfcl_v4,80,Uniform Random,Raw Mean,2.8658119266055047,0.91260566907887
+bfcl_v4,80,Uniform Random,Full Rasch,2.9361958194788826,0.91260566907887
+bfcl_v4,80,Difficulty-Stratified Random,Raw Mean,2.80154128440367,0.9129897302494648
+bfcl_v4,80,Difficulty-Stratified Random,Full Rasch,2.8794962297743405,0.9129897302494648
+bfcl_v4,120,Read2Score-Static,Raw Mean,1.9652140672752294,0.9342641298397192
+bfcl_v4,120,Read2Score-Static,Full Rasch,2.101880027140367,0.9342641298397192
+bfcl_v4,120,Read2Score-Adaptive,Raw Mean,2.605886850154129,0.9260557991202475
+bfcl_v4,120,Read2Score-Adaptive,Full Rasch,2.3569364928623857,0.9242484129452151
+bfcl_v4,120,Uniform Random,Raw Mean,2.2507148318048578,0.9304886118629045
+bfcl_v4,120,Uniform Random,Full Rasch,2.3042510163799954,0.9304886118629045
+bfcl_v4,120,Difficulty-Stratified Random,Raw Mean,2.2235168195724073,0.931151478576991
+bfcl_v4,120,Difficulty-Stratified Random,Full Rasch,2.2848995301040835,0.931151478576991
+gaia_validation,8,Read2Score-Static,Raw Mean,9.77489177489143,0.5247689270599358
+gaia_validation,8,Read2Score-Static,Full Rasch,8.734618201099998,0.5247689270599358
+gaia_validation,8,Read2Score-Adaptive,Raw Mean,9.145021645011429,0.6841169177851453
+gaia_validation,8,Read2Score-Adaptive,Full Rasch,8.170392285634286,0.6654012229750313
+gaia_validation,8,Uniform Random,Raw Mean,13.067203463201063,0.603884659933196
+gaia_validation,8,Uniform Random,Full Rasch,10.892136359636156,0.603884659933196
+gaia_validation,8,Difficulty-Stratified Random,Raw Mean,13.171844155844793,0.5857585116393162
+gaia_validation,8,Difficulty-Stratified Random,Full Rasch,10.809764806055535,0.6093953005748641
+gaia_validation,16,Read2Score-Static,Raw Mean,8.383116883120001,0.6159035582903232
+gaia_validation,16,Read2Score-Static,Full Rasch,7.973142546097142,0.6159035582903232
+gaia_validation,16,Read2Score-Adaptive,Raw Mean,5.398268398268571,0.7573949399414517
+gaia_validation,16,Read2Score-Adaptive,Full Rasch,5.804630394574286,0.7001700744627615
+gaia_validation,16,Uniform Random,Raw Mean,8.852645021643863,0.7054931981986412
+gaia_validation,16,Uniform Random,Full Rasch,7.971092991835921,0.7054931981986412
+gaia_validation,16,Difficulty-Stratified Random,Raw Mean,8.717913419914396,0.6848483996618625
+gaia_validation,16,Difficulty-Stratified Random,Full Rasch,8.046423506610891,0.7094050491996228
+gaia_validation,20,Read2Score-Static,Raw Mean,6.164502164497142,0.7373847432330576
+gaia_validation,20,Read2Score-Static,Full Rasch,5.680227180431428,0.7373847432330576
+gaia_validation,20,Read2Score-Adaptive,Raw Mean,7.220779220777142,0.646574974557057
+gaia_validation,20,Read2Score-Adaptive,Full Rasch,7.902395552177141,0.6087976532670847
+gaia_validation,20,Uniform Random,Raw Mean,7.840805194804617,0.7290218191546193
+gaia_validation,20,Uniform Random,Full Rasch,7.180818532341563,0.7290218191546193
+gaia_validation,20,Difficulty-Stratified Random,Raw Mean,7.516177489177165,0.7325974037384879
+gaia_validation,20,Difficulty-Stratified Random,Full Rasch,7.120463497871309,0.7325974037384879
+gaia_validation,33,Read2Score-Static,Raw Mean,5.748917748925714,0.7733950860733911
+gaia_validation,33,Read2Score-Static,Full Rasch,5.603084483202856,0.7733950860733911
+gaia_validation,33,Read2Score-Adaptive,Raw Mean,4.294372294365714,0.8203201811834621
+gaia_validation,33,Read2Score-Adaptive,Full Rasch,4.565858439831428,0.8242332820328164
+gaia_validation,33,Uniform Random,Raw Mean,5.742337662340823,0.790510857745379
+gaia_validation,33,Uniform Random,Full Rasch,5.4112736019004,0.790510857745379
+gaia_validation,33,Difficulty-Stratified Random,Raw Mean,5.6718033395188945,0.7753805060765789
+gaia_validation,33,Difficulty-Stratified Random,Full Rasch,5.4644817764756946,0.791494077378043
+tau_bench_airline,5,Read2Score-Static,Raw Mean,15.407407407407408,0.6283167991110519
+tau_bench_airline,5,Read2Score-Static,Full Rasch,12.942513332222221,0.6283167991110519
+tau_bench_airline,5,Read2Score-Adaptive,Raw Mean,14.518518518518519,0.6851868177571002
+tau_bench_airline,5,Read2Score-Adaptive,Full Rasch,13.86882087637037,0.6658975362199209
+tau_bench_airline,5,Uniform Random,Raw Mean,16.098074074074074,0.4843903700946641
+tau_bench_airline,5,Uniform Random,Full Rasch,12.400573930188786,0.4843903700946641
+tau_bench_airline,5,Difficulty-Stratified Random,Raw Mean,15.143851851851853,0.4948244554636923
+tau_bench_airline,5,Difficulty-Stratified Random,Full Rasch,12.275638534942399,0.4948244554636923
+tau_bench_airline,10,Read2Score-Static,Raw Mean,10.0,0.667132989477323
+tau_bench_airline,10,Read2Score-Static,Full Rasch,8.306222480811112,0.667132989477323
+tau_bench_airline,10,Read2Score-Adaptive,Raw Mean,9.703703703703704,0.60279628678631
+tau_bench_airline,10,Read2Score-Adaptive,Full Rasch,9.427862951911111,0.6206098493873466
+tau_bench_airline,10,Uniform Random,Raw Mean,10.631481481481481,0.6155485616449914
+tau_bench_airline,10,Uniform Random,Full Rasch,9.08929456705228,0.6155485616449914
+tau_bench_airline,10,Difficulty-Stratified Random,Raw Mean,9.974074074074073,0.6196411784682326
+tau_bench_airline,10,Difficulty-Stratified Random,Full Rasch,9.027082271570372,0.6196411784682326
+tau_bench_airline,15,Read2Score-Static,Raw Mean,8.14814814814815,0.7283039565100292
+tau_bench_airline,15,Read2Score-Static,Full Rasch,7.23497453025926,0.7283039565100292
+tau_bench_airline,15,Read2Score-Adaptive,Raw Mean,7.555555555551852,0.7259662712736915
+tau_bench_airline,15,Read2Score-Adaptive,Full Rasch,7.07687975502963,0.716642484578049
+tau_bench_airline,15,Uniform Random,Raw Mean,8.029629629630001,0.6932947004034222
+tau_bench_airline,15,Uniform Random,Full Rasch,7.181898752802705,0.6932947004034222
+tau_bench_airline,15,Difficulty-Stratified Random,Raw Mean,7.730172839506448,0.6994760907480903
+tau_bench_airline,15,Difficulty-Stratified Random,Full Rasch,7.155503503239852,0.6994760907480903
+tau_bench_airline,20,Read2Score-Static,Raw Mean,5.851851851851853,0.7981963918847179
+tau_bench_airline,20,Read2Score-Static,Full Rasch,4.834219262207407,0.7981963918847179
+tau_bench_airline,20,Read2Score-Adaptive,Raw Mean,6.481481481481481,0.7481865302549416
+tau_bench_airline,20,Read2Score-Adaptive,Full Rasch,6.848935743577778,0.7251506674818503
+tau_bench_airline,20,Uniform Random,Raw Mean,6.440777777777779,0.7498304562917354
+tau_bench_airline,20,Uniform Random,Full Rasch,5.902330517896722,0.7498304562917354
+tau_bench_airline,20,Difficulty-Stratified Random,Raw Mean,6.167296296296297,0.7512526494601849
+tau_bench_airline,20,Difficulty-Stratified Random,Full Rasch,5.901004577939948,0.7512526494601849
+core_bench_hard,5,Read2Score-Static,Raw Mean,13.13840155945614,0.5738420756561166
+core_bench_hard,5,Read2Score-Static,Full Rasch,10.107483915545613,0.5738420756561166
+core_bench_hard,5,Read2Score-Adaptive,Raw Mean,11.617933723196492,0.6157354859613248
+core_bench_hard,5,Read2Score-Adaptive,Full Rasch,9.482337372510525,0.6047871934143499
+core_bench_hard,5,Uniform Random,Raw Mean,14.17076023391398,0.5806973774674061
+core_bench_hard,5,Uniform Random,Full Rasch,11.518647487544735,0.5806973774674061
+core_bench_hard,5,Difficulty-Stratified Random,Raw Mean,13.752670565297896,0.5786790516219825
+core_bench_hard,5,Difficulty-Stratified Random,Full Rasch,11.453531444275729,0.5786790516219825
+core_bench_hard,9,Read2Score-Static,Raw Mean,7.680311890847367,0.6771491906651995
+core_bench_hard,9,Read2Score-Static,Full Rasch,6.423967617752631,0.6771491906651995
+core_bench_hard,9,Read2Score-Adaptive,Raw Mean,8.187134502922806,0.6242739728513079
+core_bench_hard,9,Read2Score-Adaptive,Full Rasch,7.088356322612283,0.6487743846423595
+core_bench_hard,9,Uniform Random,Raw Mean,9.757309941519809,0.6770338015607745
+core_bench_hard,9,Uniform Random,Full Rasch,8.612098544270639,0.6770338015607745
+core_bench_hard,9,Difficulty-Stratified Random,Raw Mean,9.853079922023937,0.6707056324310088
+core_bench_hard,9,Difficulty-Stratified Random,Full Rasch,8.478725742334602,0.6792406034831531
+core_bench_hard,14,Read2Score-Static,Raw Mean,8.624338624326315,0.7878002804845603
+core_bench_hard,14,Read2Score-Static,Full Rasch,6.884204830582457,0.7878002804845603
+core_bench_hard,14,Read2Score-Adaptive,Raw Mean,8.27346143135263,0.7472043715273093
+core_bench_hard,14,Read2Score-Adaptive,Full Rasch,7.117611056694736,0.7217324797216061
+core_bench_hard,14,Uniform Random,Raw Mean,7.252729044828929,0.7507683365904056
+core_bench_hard,14,Uniform Random,Full Rasch,6.747978280722925,0.7507683365904056
+core_bench_hard,14,Difficulty-Stratified Random,Raw Mean,7.2672514619874296,0.7441080111758014
+core_bench_hard,14,Difficulty-Stratified Random,Full Rasch,6.623141823715437,0.7555039989892447
+held_out_tasks,20,Read2Score-Static,Raw Mean,7.376865671641792,0.8449641180461267
+held_out_tasks,20,Read2Score-Static,Full Rasch,5.476237768226864,0.8449641180461267
+held_out_tasks,20,Read2Score-Adaptive,Raw Mean,5.115671641791045,0.8235216961717725
+held_out_tasks,20,Read2Score-Adaptive,Full Rasch,4.572123569708954,0.8308176166035317
+held_out_tasks,20,Uniform Random,Raw Mean,7.9326567164179105,0.7842475904567572
+held_out_tasks,20,Uniform Random,Full Rasch,6.865035268025274,0.7842475904567572
+held_out_tasks,20,Difficulty-Stratified Random,Raw Mean,7.2189477611940305,0.7785401587156516
+held_out_tasks,20,Difficulty-Stratified Random,Full Rasch,6.805277587088822,0.7785401587156516
+held_out_tasks,40,Read2Score-Static,Raw Mean,3.444029850746269,0.8556143066683451
+held_out_tasks,40,Read2Score-Static,Full Rasch,3.174682057158208,0.8556143066683451
+held_out_tasks,40,Read2Score-Adaptive,Raw Mean,4.384328358208955,0.8308176166035317
+held_out_tasks,40,Read2Score-Adaptive,Full Rasch,4.023429244695521,0.8403298662864396
+held_out_tasks,40,Uniform Random,Raw Mean,5.511805970149253,0.8414002452886946
+held_out_tasks,40,Uniform Random,Full Rasch,4.797754822557197,0.8414002452886946
+held_out_tasks,40,Difficulty-Stratified Random,Raw Mean,4.97058208955224,0.8415493236392336
+held_out_tasks,40,Difficulty-Stratified Random,Full Rasch,4.791921349052284,0.8415493236392336
+held_out_tasks,60,Read2Score-Static,Raw Mean,3.8296019900477622,0.9113378667590337
+held_out_tasks,60,Read2Score-Static,Full Rasch,3.0947986654462696,0.9113378667590337
+held_out_tasks,60,Read2Score-Adaptive,Raw Mean,2.8296019900462688,0.8777020899747797
+held_out_tasks,60,Read2Score-Adaptive,Full Rasch,3.367161930919403,0.882152385124668
+held_out_tasks,60,Uniform Random,Raw Mean,4.286741293531502,0.8705305503548452
+held_out_tasks,60,Uniform Random,Full Rasch,3.8530345902312466,0.8705305503548452
+held_out_tasks,60,Difficulty-Stratified Random,Raw Mean,3.9410199004968227,0.8697402077020695
+held_out_tasks,60,Difficulty-Stratified Random,Full Rasch,3.823145644629906,0.8697402077020695
+step_budget_shift,10,Read2Score-Static,Raw Mean,7.142857142857142,0.9511897312113419
+step_budget_shift,10,Read2Score-Static,Full Rasch,5.0458868762428555,0.9511897312113419
+step_budget_shift,10,Read2Score-Adaptive,Raw Mean,4.857142857142857,0.9511897312113419
+step_budget_shift,10,Read2Score-Adaptive,Full Rasch,4.901781589985716,0.9759000729485332
+step_budget_shift,10,Uniform Random,Raw Mean,8.946571428571428,0.887342385677883
+step_budget_shift,10,Uniform Random,Full Rasch,8.253616158126428,0.887342385677883
+step_budget_shift,10,Difficulty-Stratified Random,Raw Mean,8.160857142857143,0.8816876980393861
+step_budget_shift,10,Difficulty-Stratified Random,Full Rasch,8.0470515512907,0.8816876980393861
+step_budget_shift,15,Read2Score-Static,Raw Mean,9.047619047628572,0.9511897312113419
+step_budget_shift,15,Read2Score-Static,Full Rasch,7.611426599542857,0.9511897312113419
+step_budget_shift,15,Read2Score-Adaptive,Raw Mean,5.809523809528575,0.9511897312113419
+step_budget_shift,15,Read2Score-Adaptive,Full Rasch,5.4274521427285745,0.9759000729485332
+step_budget_shift,15,Uniform Random,Raw Mean,7.210476190473142,0.9148482364210231
+step_budget_shift,15,Uniform Random,Full Rasch,6.743126764803801,0.9148482364210231
+step_budget_shift,15,Difficulty-Stratified Random,Raw Mean,6.323809523806014,0.9156845635873538
+step_budget_shift,15,Difficulty-Stratified Random,Full Rasch,6.4668591318725,0.9156845635873538
+step_budget_shift,20,Read2Score-Static,Raw Mean,12.714285714285717,1.0
+step_budget_shift,20,Read2Score-Static,Full Rasch,10.3835034752,1.0
+step_budget_shift,20,Read2Score-Adaptive,Raw Mean,3.4285714285714306,0.9759000729485332
+step_budget_shift,20,Read2Score-Adaptive,Full Rasch,4.47050138087143,0.9759000729485332
+step_budget_shift,20,Uniform Random,Raw Mean,6.136714285714285,0.9327692539626169
+step_budget_shift,20,Uniform Random,Full Rasch,5.7607278737457,0.9327692539626169
+step_budget_shift,20,Difficulty-Stratified Random,Raw Mean,5.341285714285714,0.9341602743742182
+step_budget_shift,20,Difficulty-Stratified Random,Full Rasch,5.5059714795731995,0.9341602743742182
+step_budget_shift,30,Read2Score-Static,Raw Mean,5.3333333333285715,0.9759000729485332
+step_budget_shift,30,Read2Score-Static,Full Rasch,5.645055386957141,0.9759000729485332
+step_budget_shift,30,Read2Score-Adaptive,Raw Mean,4.476190476185716,0.9047619047619048
+step_budget_shift,30,Read2Score-Adaptive,Full Rasch,3.7562659237714304,1.0
+step_budget_shift,30,Uniform Random,Raw Mean,4.660095238093543,0.9604605761871443
+step_budget_shift,30,Uniform Random,Full Rasch,4.380681723368843,0.9604605761871443
+step_budget_shift,30,Difficulty-Stratified Random,Raw Mean,4.266761904760629,0.9573205334932399
+step_budget_shift,30,Difficulty-Stratified Random,Full Rasch,4.3983922222448,0.9573205334932399
